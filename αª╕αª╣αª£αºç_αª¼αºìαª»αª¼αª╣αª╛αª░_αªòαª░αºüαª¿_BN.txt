@@ -1,0 +1,74 @@
+APON BHUMI PROPERTIES — একদম সহজ ব্যবহার নির্দেশিকা
+
+আপনার চাওয়া অনুযায়ী গ্রাহকদের কোনো Account, Registration, Password বা Login নেই।
+গ্রাহক শুধু ওয়েবসাইটের Contact Form পূরণ করবেন:
+  ১) নাম
+  ২) মোবাইল নম্বর অথবা Email/Gmail — যেকোনো একটি (দুটিই দিতে পারেন)
+  ৩) কী জানতে চান, সেই বার্তা
+  ৪) “বার্তা পাঠান” চাপবেন
+
+এই বার্তা Supabase Database-এর leads টেবিলে জমা হবে। Public visitor কোনো গ্রাহকের বার্তা পড়তে পারবে না। শুধু অনুমোদিত Owner Admin দেখতে পারবেন।
+
+========================================
+OWNER ADMIN PANEL কীভাবে ব্যবহার করবেন
+========================================
+
+১) ওয়েবসাইট খুলুন।
+২) একেবারে Footer-এর নিচে ছোট “D” চিহ্নে ক্লিক করুন।
+   অথবা ওয়েবসাইটের ঠিকানার শেষে /owner-console লিখুন।
+৩) আপনার Owner Email লিখুন।
+৪) আপনার নিজের Owner Password লিখুন।
+৫) Google Authenticator অ্যাপের ৬ সংখ্যার Code লিখুন।
+৬) Login হলে Dashboard খুলবে।
+
+গ্রাহকের পাঠানো বার্তা দেখবেন:
+  Dashboard → “ইনকোয়ারি ও লিড” (Inquiries & Leads)
+  অথবা সরাসরি /owner-console/leads
+
+প্রতিটি বার্তায় নাম, ফোন, Email, মেসেজ ও তারিখ দেখার জন্য Edit চাপুন।
+Status পরিবর্তন করতে পারেন: new, contacted, follow_up, converted, lost.
+
+========================================
+জমি / ফ্ল্যাট যোগ করার সহজ নিয়ম
+========================================
+
+১) Admin Panel → “জমি ও সম্পত্তি” (Properties) খুলুন।
+২) Add New চাপুন।
+৩) শিরোনাম, এলাকা, জমির পরিমাণ, দাম, বিবরণ লিখুন।
+৪) ছবি দিতে Media Library ব্যবহার করুন (Cloudinary সংযোগ থাকলে)।
+৫) Published টিক দিন এবং Save করুন।
+৬) সঠিক তথ্য ছাড়া কোনো Listing প্রকাশ করবেন না।
+
+ছবি/ভিডিও:
+  Admin Panel → Media Library → Select Files → Upload
+Cloudinary সংযোগ না থাকলে Upload কাজ করবে না।
+
+কোম্পানির ফোন, WhatsApp, Email, ঠিকানা:
+  Admin Panel → Contact Manager
+
+কর্মকর্তাদের পরিচিতি:
+  Admin Panel → Employees & Team
+
+লোগো পরিবর্তন:
+  Admin Panel → Media Library-তে নতুন লোগো Upload করুন।
+  এরপর Brand & Logo → brand_identity রেকর্ডের logo_url পরিবর্তন করুন।
+
+========================================
+প্রথমবার Admin চালু করতে যা লাগবে
+========================================
+
+১) Supabase-এ একটি Project তৈরি করুন: https://supabase.com/dashboard
+২) SQL Editor-এ supabase/migrations/0001_enterprise_platform.sql ফাইলের পুরো লেখা Copy-Paste করে Run করুন।
+৩) যদি আগের Database-এ 0001 ইতিমধ্যে চালানো থাকে, তাহলে 0002_optional_phone_or_email.sql ফাইলটি Copy-Paste করে Run করুন।
+৪) Supabase Authentication → Users থেকে নিজের Owner Email Account তৈরি করুন।
+৫) docs/OWNER_SETUP_BN.md অনুসারে ওই Email-কে super_owner করুন এবং TOTP MFA চালু করুন।
+৬) Hosting-এর secure Environment Variables-এ Supabase Project URL, Publishable Key ও Server Secret Key দিন।
+
+গুরুত্বপূর্ণ:
+- Supabase হলো Database/Login সেবা; এটি একা Website Hosting নয়।
+- Public Website Hosting-এর জন্য এই Project-এ Netlify ব্যবহার করার নির্দেশনা docs/FREE_HOSTING_SETUP_BN.md-এ আছে।
+- ZIP-এ কোনো Default Admin Password রাখা হয়নি। নিজের নতুন Password ব্যবহার করুন।
+- Customer Login নেই এবং দরকারও নেই।
+- Admin Panel-এর জন্য Owner Email + Password + Authenticator Code প্রয়োজন।
+- `.env.local`, Supabase Secret Key, Cloudinary API Secret বা Recovery Code কখনো Public/GitHub-এ দেবেন না।
+- সম্পূর্ণ Deploy, Build, Database ও Login Test না করে বাস্তব গ্রাহকের তথ্য নেওয়া শুরু করবেন না।

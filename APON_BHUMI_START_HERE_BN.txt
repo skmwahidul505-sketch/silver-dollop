@@ -1,0 +1,36 @@
+APON BHUMI PROPERTIES — শুরু করার সহজ নির্দেশিকা
+
+এই ওয়েবসাইটে Customer Login/Registration নেই। গ্রাহক শুধু নাম, ফোন অথবা Email, এবং নিজের বার্তা পাঠাবেন। সব Inquiry Owner Admin Panel-এ জমা হবে।
+
+কম্পিউটারে চালিয়ে দেখার জন্য:
+১) Windows 11-এ Node.js 22 LTS ইনস্টল করুন: https://nodejs.org/
+২) ZIP Extract করুন।
+৩) start_windows.bat ডাবল-ক্লিক করুন।
+৪) প্রথমবার চালালে `.env.local` ফাইল তৈরি হবে। এটি খুলে Supabase Project URL, Publishable Key এবং Server Secret Key বসান।
+৫) Supabase SQL Editor-এ `supabase/migrations/0001_enterprise_platform.sql` চালান।
+৬) Supabase Authentication → Users থেকে নিজের Owner Email তৈরি করুন।
+৭) `docs/OWNER_SETUP_BN.md` অনুযায়ী Owner Role ও Google Authenticator MFA সেট করুন।
+৮) Browser-এ http://localhost:3000 খুলুন।
+৯) Admin: http://localhost:3000/owner-console
+
+গ্রাহকের বার্তা দেখবেন:
+Admin → Inquiries & Leads / ইনকোয়ারি ও লিড
+
+প্রয়োজনীয় বাংলা ফাইল:
+- সহজে_ব্যবহার_করুন_BN.txt — সহজ Admin ব্যবহার নির্দেশিকা
+- docs/OWNER_SETUP_BN.md — Owner account ও Authenticator setup
+- docs/FREE_HOSTING_SETUP_BN.md — Free hosting setup
+- docs/ADMIN_MANUAL_BN.md — Admin modules-এর বিস্তারিত
+
+ব্র্যান্ড: APON BHUMI PROPERTIES
+প্রতিষ্ঠাতা ও মালিক: SK HAFIZUR RAHMAN
+CEO: শেখ তৌহিদুল ইসলাম সৈকত
+Managing Director: SK MD WAHIDUL ISLAM (SHOUROV)
+
+নিরাপত্তা:
+- ZIP-এ কোনো Default Password নেই।
+- আগের Chat-এ শেয়ার করা Password পুনরায় ব্যবহার করবেন না।
+- Secret Key / Password / Recovery Code ZIP বা GitHub-এ রাখবেন না।
+- Customer registration, customer password বা customer login নেই।
+- Website-এ inquiry জমা দিতে login লাগে না।
+- Production ব্যবহারের আগে build, database, Owner MFA ও security test সম্পন্ন করুন।

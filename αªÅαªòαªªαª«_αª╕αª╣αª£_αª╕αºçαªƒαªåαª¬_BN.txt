@@ -1,0 +1,93 @@
+APON BHUMI PROPERTIES — একদম সহজ Setup Guide
+
+এই ওয়েবসাইটে Customer Login / Registration নেই। কোনো গ্রাহক Password তৈরি করবেন না।
+
+গ্রাহক যা করবেন:
+১) Contact পেজ খুলবেন।
+২) নিজের নাম লিখবেন।
+৩) মোবাইল নম্বর অথবা Email/Gmail—যেকোনো একটি লিখবেন (দুটিই দিতে পারেন)।
+৪) কী জানতে চান, বার্তা লিখবেন।
+৫) “বার্তা পাঠান” চাপবেন।
+
+আপনি যেভাবে বার্তা দেখবেন:
+১) নিজের ওয়েবসাইট খুলুন।
+২) Footer-এর নিচে ছোট D চিহ্নে ক্লিক করুন; অথবা URL-এর শেষে /owner-console লিখুন।
+৩) নিজের Owner Email ও Password দিন।
+৪) Google Authenticator-এর ৬ সংখ্যার Code দিন।
+৫) Dashboard থেকে “ইনকোয়ারি ও লিড” চাপুন।
+৬) গ্রাহকের নাম, ফোন/Email ও বার্তা দেখতে পাবেন। Edit চাপলে Status ও Follow-up Date বদলাতে পারবেন।
+
+====================================
+একবারের জন্য Website Online করার নিয়ম
+====================================
+
+আপনার ZIP-এর ফোল্ডার GitHub ও Netlify-তে যুক্ত করতে হবে। Supabase থাকবে Database ও Login-এর জন্য। এই কাজ একবার হয়ে গেলে প্রতিদিন কোডে হাত দিতে হবে না।
+
+ধাপ ১ — ZIP Extract
+- ZIP ফাইলে Right Click → Extract All।
+- APON_BHUMI_PROPERTIES ফোল্ডার খুলুন।
+
+ধাপ ২ — GitHub Desktop
+- https://desktop.github.com/ খুলে GitHub Desktop ইনস্টল করুন।
+- GitHub account দিয়ে Sign in করুন।
+- File → Add Local Repository → Extract করা APON_BHUMI_PROPERTIES folder নির্বাচন করুন।
+- “Create a repository” বললে Create করুন।
+- Publish Repository চাপুন।
+- “Keep this code private” টিক দিয়ে Publish করুন।
+
+ধাপ ৩ — Supabase Database
+- https://supabase.com/dashboard খুলুন → New Project।
+- Project তৈরি হলে SQL Editor → New Query খুলুন।
+- ZIP-এর `supabase/migrations/0001_enterprise_platform.sql` ফাইল Notepad-এ খুলুন।
+- সব লেখা Copy করে SQL Editor-এ Paste করুন → Run চাপুন।
+- যদি পুরোনো 0001 Database ইতিমধ্যে চালানো হয়ে থাকে, তাহলে `0002_optional_phone_or_email.sql` ফাইলটিও একবার Copy-Paste করে Run করুন।
+
+ধাপ ৪ — Owner Account
+- Supabase → Authentication → Users → Add User।
+- আপনার নিজের Email দিয়ে User তৈরি করুন এবং নিজের নতুন Password দিন।
+- ZIP-এর `docs/OWNER_SETUP_BN.md` খুলুন।
+- সেখানে দেওয়া SQL দিয়ে নিজের Email-কে `super_owner` করুন।
+- TOTP Authenticator চালু করুন; Google Authenticator QR Code Scan করে Verify করুন।
+
+ধাপ ৫ — Netlify Hosting
+- https://app.netlify.com/ খুলুন → Sign up with GitHub।
+- Add new project → Import an existing project → GitHub নির্বাচন করুন।
+- নিজের Private Repository নির্বাচন করে Deploy করুন।
+- Build command: `npm run build`। Base directory ফাঁকা রাখুন, Publish directory নিজে লিখবেন না।
+- Node version 22 ব্যবহার করুন।
+
+ধাপ ৬ — Netlify Environment Variables
+Netlify → Project configuration → Environment variables-এ এই নামগুলো যোগ করুন:
+
+NEXT_PUBLIC_SITE_URL = (Deploy শেষে পাওয়া Netlify URL)
+NEXT_PUBLIC_DEFAULT_LOCALE = bn
+NEXT_PUBLIC_SUPABASE_URL = (Supabase Project URL)
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = (Supabase Publishable Key)
+SUPABASE_SECRET_KEY = (Supabase Secret Key; শুধু server-side secret)
+OWNER_EMAIL = (আপনার Owner Email)
+
+সব Variable বসিয়ে নতুন করে Deploy করুন। তারপর Supabase → Authentication → URL Configuration-এ Netlify Website URL ও Redirect URL যুক্ত করুন।
+
+ধাপ ৭ — Test
+- Public Website-এর Contact পেজ খুলে নিজের নামে Test Inquiry পাঠান।
+- `/owner-console` খুলে Owner Email + Password + Authenticator Code দিয়ে Login করুন।
+- Dashboard → Inquiries & Leads-এ গিয়ে Test Message এসেছে কি না দেখুন।
+- Test Message delete করুন বা status `test`/`lost` রাখুন।
+
+====================================
+শুরুতে যেগুলো লাগবে না
+====================================
+
+- Customer Login বা Registration: লাগবে না।
+- Customer Password: লাগবে না।
+- Customer SMS OTP: লাগবে না।
+- Cloudinary: শুরুতে না দিলেও চলবে; তখন Admin Media Upload কাজ করবে না।
+- Map API: শুরুতে না দিলেও চলবে; Map section সীমিত/ফাঁকা থাকতে পারে।
+- Email/SMS alert: আলাদা Email/SMS service না দিলে স্বয়ংক্রিয় নোটিফিকেশন যাবে না। Inquiry Admin Panel-এ জমা হবে।
+
+গুরুত্বপূর্ণ নিরাপত্তা:
+- ZIP-এ কোনো Admin Password রাখা নেই।
+- আগের Chat-এ দেওয়া Password পুনরায় ব্যবহার করবেন না।
+- Supabase Secret Key, Cloudinary Secret, Password ও Recovery Code কাউকে দেবেন না এবং GitHub-এ দেবেন না।
+- Supabase Free ও Netlify Free-এর সীমা আছে; Unlimited বা স্থায়ী ব্যাকআপ নয়। নিয়মিত Database Backup রাখুন।
+- Production-এ ব্যবহার করার আগে Build, Owner Login, MFA, RLS এবং Form submit পরীক্ষা করুন।

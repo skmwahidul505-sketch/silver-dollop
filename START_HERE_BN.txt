@@ -1,0 +1,23 @@
+APON BHUMI PROPERTIES — শুরু করার নির্দেশিকা
+
+১) Windows 11-এ Node.js 22 LTS ইনস্টল করুন: https://nodejs.org/
+২) ZIP Extract করুন।
+৩) start_windows.bat ডাবল-ক্লিক করুন।
+৪) .env.example থেকে .env.local তৈরি করে Supabase URL/Publishable Key দিন।
+৫) Supabase SQL Editor-এ supabase/migrations/0001_enterprise_platform.sql চালান।
+৬) docs/OWNER_SETUP_BN.md অনুসারে নিজের Owner Auth User তৈরি, super_owner role এবং TOTP MFA সেটআপ করুন।
+৭) http://localhost:3000 খুলুন। Admin route: http://localhost:3000/owner-console
+৮) Cloudinary-এর credentials দিলে Media Library upload কাজ করবে।
+
+ব্র্যান্ড: APON BHUMI PROPERTIES
+প্রতিষ্ঠাতা ও মালিক: শেখ হাফিজুর রহমান (SK HAFIZUR RAHMAN)
+CEO: শেখ তৌহিদুল ইসলাম সৈকত (ইংরেজি নাম প্রতিষ্ঠানের কাছ থেকে নিশ্চিত করতে হবে)
+Managing Director: শেখ অহিদুল ইসলাম সৌরভ (SK MD WAHIDUL ISLAM (SHOUROV))
+
+গুরুত্বপূর্ণ নিরাপত্তা:
+- কোনো আসল Password/API Secret ZIP, Git বা README-তে রাখা নেই। নিজের নতুন Password ব্যবহার করুন; আগের চ্যাটে দেওয়া Password আর ব্যবহার করবেন না।
+- Admin route গোপন থাকা Security নয়; Owner login, TOTP MFA, server-side authorization ও RLS বাধ্যতামূলক।
+- Website-এ demo property/news/employee seed দেখানো হয় না। বাস্তব ও যাচাইকৃত তথ্য Admin থেকে প্রকাশ করুন।
+- এটি Next.js Server App; সাধারণ static drag-and-drop upload যথেষ্ট নয়।
+- Full drag-and-drop visual builder, পুরো website-এর সব লেখা live CMS, automated news, WhatsApp inbox, employee role management, finance/GIS/AI/3D ইত্যাদি পরবর্তী উন্নয়ন।
+- npm install, lint, typecheck, build, migration apply, live authentication, RLS এবং browser tests চালানো ও যাচাই না করে production-এ ব্যবহার করবেন না।
